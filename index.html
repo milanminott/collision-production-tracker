@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An interactive case study by Milan Minott. Compare a daily collision repair report with the shop floor updates behind it, using fictional records.">
+<title>Daily production report | Milan Minott</title>
+<style>
+:root{--ink:#142f2e;--teal:#0b3938;--green:#08745c;--bg:#f4f6f3;--muted:#526c67;--line:#dce5e0;--orange:#aa3c21;--amber:#8c5409;--mint:#e5f5ec}
+*{box-sizing:border-box}
+body{font:15px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:var(--bg);margin:0;color:var(--ink);-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:transparent;border:0;padding:0;transition:background .14s,color .14s}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid #297ac9;outline-offset:2px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.17;letter-spacing:-.038em}
+h1{font-size:clamp(31px,3.6vw,48px);font-weight:650}
+h2{font-size:22px}h3{font-size:19px}
+.wrap{max-width:1376px;width:92%;margin:auto}
+.flex{display:flex;align-items:center;gap:12px}.spread{justify-content:space-between}.muted{color:var(--muted)}.small{font-size:13px}.tiny{font-size:12px}
+.eyebrow,.label{font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:700}
+.eyebrow{color:#90e3c0}.label{color:var(--green)}
+.icon{width:17px;height:17px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+header{background:var(--teal);color:#fff}
+nav{min-height:68px;border-bottom:1px solid #ffffff32}
+.brand{font-size:17px;letter-spacing:-.025em;gap:10px;white-space:nowrap}
+.brand .tagline{margin-left:8px;border-left:1px solid #ffffff52;padding-left:18px;color:#c3d9d3;letter-spacing:0}
+.hero{padding:33px 0 57px;position:relative;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.hero h1{margin:10px 0 9px}
+.hero p{color:#c9dfd9;font-size:16px}
+.hero .date{text-align:right;flex-shrink:0;align-self:center}
+.date strong{font-size:17px;letter-spacing:-.02em}.date div{color:#b7d3cc;margin-top:4px}
+.ghost{font-size:13px;font-weight:600;border:1px solid #ffffff60;border-radius:7px;color:#fff;padding:8px 12px;gap:7px}
+.ghost:hover{background:#ffffff18}.demo{color:#ccded9}
+.dot{width:7px;height:7px;display:inline-block;border-radius:50%;background:#91e1ba;margin-right:7px}
+#filters{position:relative;margin-top:-28px;display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.tile{--accent:var(--green);border:1px solid var(--line);padding:17px 18px 15px;text-align:left;border-radius:11px;background:white;box-shadow:0 2px 3px #13333106;position:relative}
+.tile .labelRow{display:flex;align-items:center;justify-content:space-between;gap:5px;color:var(--muted);font-size:14px;font-weight:600}
+.tile strong{font-size:34px;color:var(--accent);line-height:1.2;display:block;margin-top:7px;font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+.tile span.caption{display:block;color:var(--muted);font-size:12px;margin-top:4px}
+.tile[aria-pressed="true"]{background:#e4f5ec;border-color:#08745c;box-shadow:inset 0 0 0 1px #08745c}
+.tile[aria-pressed="true"] .labelRow{color:var(--teal)}
+.tile:hover{border-color:var(--green)}.tile .icon{color:var(--accent)}
+.tile:nth-child(3){--accent:var(--orange)}.tile:nth-child(4){--accent:var(--amber)}.tile:nth-child(5){--accent:#605589}
+.tools{margin:28px 0 15px;flex-wrap:wrap}.tools .flex{flex-wrap:wrap}
+.search,.btn,select,input,textarea{border:1px solid #cbdad3;background:#fff;border-radius:7px;padding:9px 11px;min-width:0}
+.btn,.search{font-size:13px;font-weight:600;min-height:40px;gap:8px;display:inline-flex;align-items:center;justify-content:center}
+.btn:hover{background:#eaf3ee}
+.search{gap:8px;color:var(--muted);padding:0 11px}
+.search input{padding:0;width:174px;min-height:38px;border:0;background:none;color:var(--ink);font-weight:400;outline:none}
+.search:focus-within{border-color:#297ac9;box-shadow:0 0 0 1px #297ac9}
+.btn.primary{background:var(--green);border-color:var(--green);color:#fff}.btn.primary:hover{background:var(--teal)}
+.content{display:grid;grid-template-columns:minmax(0,1.98fr) minmax(325px,1fr);align-items:start;gap:19px}
+.panel{border:1px solid var(--line);border-radius:12px;background:white;overflow:hidden;min-width:0}
+#detail{padding:22px;position:sticky;top:14px}
+#orders{max-height:658px;overflow:auto;scrollbar-color:#afc8be #f6f8f6;scrollbar-width:thin}
+.grid{display:grid;grid-template-columns:minmax(150px,1.65fr) 1fr 1.32fr .88fr 16px;align-items:center;gap:10px;text-align:left;width:100%;padding:13px 18px}
+.colheads{background:#f9fbf9;border-bottom:1px solid var(--line);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);position:sticky;top:0;z-index:1}
+.row{font-size:13px;min-height:70px;border-bottom:1px solid #e9eeeb;font-variant-numeric:tabular-nums}
+.row:last-child{border-bottom:0}
+.row:hover{background:#f7faf7}.row[aria-pressed="true"]{background:#edf8f2;box-shadow:inset 4px 0 0 #08745c}
+.row:focus-visible{outline-offset:-3px}
+.car{font-weight:650;font-size:14px;letter-spacing:-.015em}
+.row .sub{display:block;color:var(--muted);font-size:12px;font-weight:400;margin-top:2px;letter-spacing:0}
+.row .icon{color:var(--muted)}.row[aria-pressed=true] .icon{color:var(--green)}
+.pill{background:#eef2f2;color:#385250;padding:4px 8px;border-radius:5px;font-size:12px;font-weight:600;display:inline-block;width:fit-content}
+.good{color:#086549;background:#d7f2e4}.flag{color:var(--orange);background:#fbe5dd}.check{color:var(--amber);background:#fff0cd}.loss{color:#5a4d84;background:#edeaf8}.active{color:#225883;background:#e7f1ff}
+.late,.row .sub.late{color:var(--orange);font-weight:600}.ok{color:var(--green);font-weight:600}.unknown{color:var(--amber);font-weight:600}
+.note{padding:13px 18px;color:var(--muted);font-size:12px;border-top:1px solid var(--line)}
+#detail h2{margin:10px 0 6px;font-size:24px}
+#detail dl{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;margin:10px 0 0}
+dt{font-size:12px;color:var(--muted)}dd{margin:1px 0 0;font-size:14px;font-weight:600}
+.section{margin-top:18px;border-top:1px solid var(--line);padding-top:17px}
+.follow{border-radius:8px;background:#e7f5ee;padding:14px 15px;margin-top:18px}
+.follow p{font-size:15px;font-weight:600;margin:5px 0 8px;line-height:1.42;overflow-wrap:anywhere}
+.follow .small{color:#225d50}
+#detail .edit{margin-top:15px;width:100%}
+#detail .prior{color:var(--muted);font-size:13px;margin-top:12px}
+#detail .back{display:none}.empty{padding:45px 18px;text-align:center;color:var(--muted)}.empty .btn{margin-top:18px}
+footer{border-top:1px solid #cddbd5;color:var(--muted);margin-top:24px;padding:16px 0 30px;font-size:12px;flex-wrap:wrap}
+footer button,.link{color:var(--green);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+#notice{font-size:13px;background:#e0f0e7;padding:10px 14px;margin:15px 0 0;color:#0c5742;border-radius:6px}
+dialog{color:var(--ink);border:0;border-radius:15px;box-shadow:0 10px 50px #08252438;width:min(510px,94vw);max-height:92dvh;padding:24px}
+dialog::backdrop{background:#0b2929a3}
+dialog h2{margin:8px 0 14px}dialog p{margin:8px 0 15px;font-size:14px}
+dialog .cross{display:flex;justify-content:center;align-items:center;border-radius:20px;width:30px;height:30px;background:var(--bg)}
+dialog ol{padding-left:23px;font-size:14px}dialog li{padding:5px 0 8px 4px}li::marker{color:var(--green);font-weight:700}
+fieldset{padding:0;border:0;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 18px;min-width:0}
+fieldset label{font-size:13px;font-weight:600;min-width:0}fieldset label.full{grid-column:1/-1}
+fieldset :is(input,select,textarea){width:100%;display:block;margin-top:4px;font-size:14px;font-weight:400}
+textarea{resize:vertical}.dialog-actions{justify-content:flex-end}
+[hidden]{display:none!important}
+@media(max-width:1120px){
+.wrap{width:95%}.content{grid-template-columns:minmax(0,1.84fr) minmax(292px,1fr);gap:14px}
+.tile{padding:14px 12px}.tile .labelRow{font-size:13px}.tile span.caption{font-size:11px}
+#filters{gap:8px}.grid{padding:12px;gap:8px;grid-template-columns:minmax(135px,1.65fr) 1fr 1.38fr .87fr 15px}
+#detail{padding:17px}.hero p{font-size:14px}.pill{font-size:11px;padding:4px 6px}
+}
+@media(max-width:930px){
+.content{grid-template-columns:1fr}.wrap{width:92%}#detail{position:static}#detail .back{display:inline}
+#orders{max-height:415px}.tile .labelRow{font-size:12px}.tile .icon{display:none}.tile span.caption{display:none}
+.hero .date{display:none}.tagline{display:none}.tile strong{font-size:27px}
+#detail dl{grid-template-columns:repeat(4,1fr)}.tools{gap:14px}
+}
+@media(max-width:650px){
+nav{min-height:58px}.hero{padding:24px 0 44px}.hero p{font-size:14px}.hero h1{font-size:30px}
+.brand{font-size:15px}.demo{display:none}.ghost{padding:7px 9px;font-size:12px}
+#filters{grid-template-columns:1fr 1fr;gap:7px;margin-top:-23px}
+.tile{padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.tile:first-child{grid-column:1/-1}.tile strong{margin:0;font-size:24px}.tile .labelRow{font-size:13px}
+.tools{margin:20px 0 10px;gap:12px}.tools .flex{gap:8px}.tools h2{font-size:20px}
+.tools .actions{display:grid;grid-template-columns:minmax(0,1fr) auto;width:100%}
+.search input{width:100%}.search{justify-content:flex-start}.search,.btn{font-size:12px}
+.grid{grid-template-columns:minmax(0,1.6fr) minmax(0,1.1fr) minmax(0,.69fr);gap:7px;padding:11px}
+.grid .arrow,.colheads .parts{display:none}.row .parts{grid-row:2;grid-column:2;font-size:11px}
+.grid .stage{grid-column:2;grid-row:1}.grid .target{grid-column:3;grid-row:1 / span 2}
+.row .car{grid-column:1;grid-row:1 / span 2;font-size:13px}.row{row-gap:2px;font-size:12px}
+.row .sub{font-size:11px}.row .parts:before{content:""}
+.colheads{font-size:10px}.note{padding:10px 12px}#detail dl{grid-template-columns:1fr 1fr}
+dialog{padding:17px}fieldset{gap:10px}.dateSmall{display:inline!important}
+}
+@media(max-width:390px){.tile{padding:8px}.tile .labelRow{font-size:12px}.tile strong{font-size:21px}.hero h1{font-size:26px}.search,.btn{padding-left:8px;padding-right:8px}.row .parts:before{content:""}.car{overflow-wrap:anywhere}fieldset{grid-template-columns:1fr}}
+@media(min-width:931px){.dateSmall{display:none}}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="list" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
+<symbol id="parts" viewBox="0 0 24 24"><path d="M12 3 3 8v9l9 5 9-5V8zM3 8l9 5 9-5M12 13v9M7.5 5.5l9 5"/></symbol>
+<symbol id="time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></symbol>
+<symbol id="warn" viewBox="0 0 24 24"><path d="M12 3 2 21h20L12 3zM12 10v4m0 3v.3"/></symbol>
+<symbol id="folder" viewBox="0 0 24 24"><path d="M3 5h7l2 3h9v11H3zm0 6h18"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.6"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="export" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="find" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/></symbol>
+<symbol id="pencil" viewBox="0 0 24 24"><path d="m4 16 13-13 4 4-13 13-5 1zM14 6l4 4"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+</svg>
+<header><div class="wrap">
+<nav class="flex spread">
+<div class="flex brand"><svg width="30" height="28" viewBox="0 0 32 28" aria-hidden="true"><path d="M2 25V4l8 11 6-11 6 11 8-11v21" stroke="#a7f2c9" stroke-width="3.5" stroke-linejoin="round" fill="none"/><path d="m10 25 6-10 6 10" stroke="#a7f2c9" stroke-width="3" fill="none"/></svg><strong>Milan Minott</strong><span class="small tagline">Applied AI &amp; Operations</span></div>
+<div class="flex"><span class="demo small"><i class="dot"></i>Fictional data</span><button class="flex ghost" id="openGuide"><svg class="icon" aria-hidden="true"><use href="#help"/></svg>How it works</button></div>
+</nav>
+<div class="hero"><div><div class="eyebrow">Collision repair &nbsp; / &nbsp; Morning review<span class="dateSmall"><br>Sample workday &nbsp; · &nbsp; Fictional data</span></div>
+<h1>Daily production report</h1>
+<p>Which vehicles have all their parts but are still waiting to start?</p></div>
+<div class="date"><strong>Sample workday</strong><div class="small">CCC ONE records &nbsp;+&nbsp; Shop floor updates</div></div></div>
+</div></header>
+<main class="wrap">
+<div id="filters" aria-label="Filter by daily priority" role="group"></div>
+<div id="notice" role="status" hidden></div>
+<div class="tools flex spread" id="top">
+<div class="flex"><h2 id="heading">Repair orders</h2><span class="small muted" aria-live="polite" id="count"></span></div>
+<div class="flex actions">
+<label class="search"><svg class="icon" aria-hidden="true"><use href="#find"/></svg><input id="query" type="search" placeholder="Search orders or vehicles" aria-label="Search within these orders"></label>
+<button class="btn" id="download" title="Download the visible orders and their follow-ups"><svg class="icon" aria-hidden="true"><use href="#export"/></svg>Export CSV</button>
+</div></div>
+<div class="content">
+<div class="panel">
+<div id="orders"><div class="grid colheads" aria-hidden="true"><span>Vehicle / RO</span><span class="parts">Parts</span><span class="stage">Stage<span class="dateSmall"> / Parts</span></span><span class="target">Target</span><span class="arrow"></span></div><div id="rows"></div></div>
+<p class="note">Select a vehicle for its daily notes. A repair can appear in more than one filter.</p>
+</div>
+<aside id="detail" class="panel" tabindex="-1" aria-label="Selected repair order"></aside>
+</div>
+<footer class="flex spread"><span>Fictional case study by Milan Minott. Changes stay in this tab until you reload.</span><button id="reset">Reset demo</button></footer>
+</main>
+<dialog id="guide" aria-labelledby="guideHeading">
+<div class="flex spread"><span class="label">About this project</span><button class="cross" aria-label="Close" id="closeGuide"><svg class="icon"><use href="#close"/></svg></button></div>
+<h2 id="guideHeading">From the repair file to the morning meeting</h2>
+<p>I used Claude in Chrome to open individual repair orders in CCC ONE. I added production updates from the shop floor by hand and brought both sources together in a daily report.</p>
+<ol>
+<li>Choose <strong>Waiting with parts</strong>. Check the earliest target, then compare the previous note with today’s follow-up.</li>
+<li>Choose <strong>Needs update</strong> and select <strong>RO-110</strong>. Yesterday’s plan doesn’t tell us whether work started.</li>
+<li>Suppose the lead confirms it did. Select <strong>Update shop details</strong>, set the stage to <strong>Body</strong> and revise the follow-up. Save to see the list change.</li>
+</ol>
+<p class="small muted">The 16 fictional orders illustrate one morning. A missing stage, parts status or target on a repair prompts a check. Listed rentals don’t establish days billed. Pending and confirmed total losses have their own list.</p>
+<p class="small muted">This interactive demo was created with ChatGPT. It runs locally and has no connection to CCC ONE or Claude. Use fictional details only.</p>
+<button class="btn primary" id="tryDemo">Show orders waiting with parts</button>
+</dialog>
+<dialog id="editor" aria-labelledby="editTitle">
+<form id="editForm">
+<div class="label">Fictional shop update</div>
+<h2 id="editTitle">Update shop details</h2>
+<p class="small muted">Use sample information only. This changes the demo for this tab.</p>
+<fieldset>
+<label id="stageLabel">Repair stage<select id="newStage"></select></label>
+<label id="partsLabel">Parts status<select id="newParts"></select></label>
+<label class="full">Next action<textarea id="newNote" required rows="3" maxlength="170"></textarea></label>
+<label>Responsible role<select id="newOwner"></select></label>
+<label>Follow up by<input type="time" required id="newBy"></label>
+</fieldset>
+<div class="flex dialog-actions"><button class="btn" type="button" id="cancel">Cancel</button><button class="btn primary" type="submit">Save update</button></div>
+</form></dialog>
+<script id="data" type="application/json">[
+  {
+    "id": "RO-101",
+    "vehicle": "2021 Mazda CX-5",
+    "insurer": "Cedar Mutual",
+    "rental": "Relay",
+    "parts": "All in",
+    "service": "Alignment open",
+    "loss": "No",
+    "stage": "Waiting to start",
+    "note": "Confirm a bay and technician. Review the missed target.",
+    "owner": "Production lead",
+    "by": "8:15 AM",
+    "received": "13",
+    "target": "-2",
+    "prior": "Final parts delivery expected before closing. Recheck the start plan."
+  },
+  {
+    "id": "RO-102",
+    "vehicle": "2023 Ford Escape",
+    "insurer": "Bay Harbor",
+    "rental": "Orbit",
+    "parts": "Ordered",
+    "service": "None",
+    "loss": "No",
+    "stage": "Waiting for parts",
+    "note": "Call supplier for bracket ETA. Revise timing if needed.",
+    "owner": "Parts lead",
+    "by": "8:30 AM",
+    "received": "10",
+    "target": "-1",
+    "prior": "Left bracket still outstanding. Supplier promised a morning callback."
+  },
+  {
+    "id": "RO-103",
+    "vehicle": "2022 Subaru Legacy",
+    "insurer": "Summit Mutual",
+    "rental": "Relay",
+    "parts": "All in",
+    "service": "Alignment done",
+    "loss": "No",
+    "stage": "Assembly",
+    "note": "Check lamp fit and confirm afternoon pickup.",
+    "owner": "Assembly lead",
+    "by": "10:00 AM",
+    "received": "9",
+    "target": "0",
+    "prior": "Alignment finished. Lamp fit still needs a final check."
+  },
+  {
+    "id": "RO-104",
+    "vehicle": "2020 Honda Fit",
+    "insurer": "Cedar Mutual",
+    "rental": "",
+    "parts": "All in",
+    "service": "None",
+    "loss": "No",
+    "stage": "Waiting to start",
+    "note": "Confirm vehicle access before assigning a bay.",
+    "owner": "Coordinator",
+    "by": "8:30 AM",
+    "received": "8",
+    "target": "0",
+    "prior": "Keys due back at the front desk before work can start."
+  },
+  {
+    "id": "RO-105",
+    "vehicle": "2024 Toyota Corolla",
+    "insurer": "Bay Harbor",
+    "rental": "Orbit",
+    "parts": "All in",
+    "service": "Tire open",
+    "loss": "No",
+    "stage": "Paint",
+    "note": "Verify tire appointment before reassembly.",
+    "owner": "Parts lead",
+    "by": "10:30 AM",
+    "received": "8",
+    "target": "4",
+    "prior": "Paint scheduled for tomorrow. Tire vendor to confirm a time."
+  },
+  {
+    "id": "RO-106",
+    "vehicle": "2021 Volvo XC40",
+    "insurer": "Summit Mutual",
+    "rental": "Relay",
+    "parts": "All in",
+    "service": "None",
+    "loss": "No",
+    "stage": "Waiting to start",
+    "note": "Assign a technician for the next open bay.",
+    "owner": "Production lead",
+    "by": "9:00 AM",
+    "received": "7",
+    "target": "5",
+    "prior": "Parts checked in after the last bay was assigned."
+  },
+  {
+    "id": "RO-107",
+    "vehicle": "2019 Buick Encore",
+    "insurer": "Cedar Mutual",
+    "rental": "Orbit",
+    "parts": "All in",
+    "service": "Wheel done",
+    "loss": "No",
+    "stage": "Body",
+    "note": "Check panel fit before releasing to paint.",
+    "owner": "Body lead",
+    "by": "11:00 AM",
+    "received": "7",
+    "target": "5",
+    "prior": "Panel replacement underway. Fit check still open."
+  },
+  {
+    "id": "RO-108",
+    "vehicle": "2022 Audi A4",
+    "insurer": "Bay Harbor",
+    "rental": "Relay",
+    "parts": "Ordered",
+    "service": "None",
+    "loss": "No",
+    "stage": "Body",
+    "note": "Verify grille delivery before scheduling paint.",
+    "owner": "Parts lead",
+    "by": "9:30 AM",
+    "received": "6",
+    "target": "6",
+    "prior": "Body work started. Grille expected tomorrow morning."
+  },
+  {
+    "id": "RO-109",
+    "vehicle": "2023 Kia Soul",
+    "insurer": "Summit Mutual",
+    "rental": "",
+    "parts": "Ordered",
+    "service": "Alignment open",
+    "loss": "No",
+    "stage": "Waiting to start",
+    "note": "Confirm bumper arrival and alignment slot.",
+    "owner": "Parts lead",
+    "by": "10:00 AM",
+    "received": "6",
+    "target": "6",
+    "prior": "Bumper on order. Alignment time depends on delivery."
+  },
+  {
+    "id": "RO-110",
+    "vehicle": "2024 Lexus ES",
+    "insurer": "Cedar Mutual",
+    "rental": "Orbit",
+    "parts": "All in",
+    "service": "None",
+    "loss": "No",
+    "stage": "",
+    "note": "Check current stage with the floor lead.",
+    "owner": "Coordinator",
+    "by": "8:45 AM",
+    "received": "3",
+    "target": "7",
+    "prior": "All parts received. Team planned to start tomorrow."
+  },
+  {
+    "id": "RO-111",
+    "vehicle": "2022 Hyundai Venue",
+    "insurer": "Bay Harbor",
+    "rental": "Relay",
+    "parts": "Not ordered",
+    "service": "None",
+    "loss": "No",
+    "stage": "Estimate",
+    "note": "Review the parts list before placing the order.",
+    "owner": "Estimator",
+    "by": "11:30 AM",
+    "received": "3",
+    "target": "11",
+    "prior": "Estimate drafted. Parts list still under review."
+  },
+  {
+    "id": "RO-112",
+    "vehicle": "2021 Nissan Sentra",
+    "insurer": "Summit Mutual",
+    "rental": "",
+    "parts": "",
+    "service": "Wheel open",
+    "loss": "No",
+    "stage": "Waiting to start",
+    "note": "Match the delivery slip to parts on the shelf.",
+    "owner": "Parts lead",
+    "by": "9:00 AM",
+    "received": "2",
+    "target": "11",
+    "prior": "Parts shipment expected. Receiving team had not checked it in."
+  },
+  {
+    "id": "RO-113",
+    "vehicle": "2025 Chevrolet Trax",
+    "insurer": "Cedar Mutual",
+    "rental": "Relay",
+    "parts": "Ordered",
+    "service": "None",
+    "loss": "No",
+    "stage": "Waiting for parts",
+    "note": "Get a parts ETA and set a completion target.",
+    "owner": "Estimator",
+    "by": "10:00 AM",
+    "received": "1",
+    "target": "",
+    "prior": "Parts ordered. Supplier had no delivery date."
+  },
+  {
+    "id": "RO-114",
+    "vehicle": "2023 Lincoln Corsair",
+    "insurer": "Bay Harbor",
+    "rental": "Orbit",
+    "parts": "",
+    "service": "",
+    "loss": "No",
+    "stage": "",
+    "note": "Verify intake stage and parts list with estimator.",
+    "owner": "Coordinator",
+    "by": "9:15 AM",
+    "received": "0",
+    "target": "12",
+    "prior": ""
+  },
+  {
+    "id": "RO-115",
+    "vehicle": "2018 Dodge Journey",
+    "insurer": "Summit Mutual",
+    "rental": "Orbit",
+    "parts": "",
+    "service": "",
+    "loss": "Pending",
+    "stage": "",
+    "note": "Request the insurer’s total loss decision.",
+    "owner": "Estimator",
+    "by": "11:00 AM",
+    "received": "9",
+    "target": "",
+    "prior": "Insurer reviewing the estimate for a possible total loss."
+  },
+  {
+    "id": "RO-116",
+    "vehicle": "2017 Toyota Yaris",
+    "insurer": "Cedar Mutual",
+    "rental": "",
+    "parts": "",
+    "service": "",
+    "loss": "Yes",
+    "stage": "",
+    "note": "Verify release paperwork before scheduling pickup.",
+    "owner": "Coordinator",
+    "by": "1:00 PM",
+    "received": "14",
+    "target": "",
+    "prior": "Total loss confirmed. Release paperwork still outstanding."
+  }
+]</script>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+const initial = JSON.parse(el('data').textContent);
+const copy = () => initial.map(row => ({...row}));
+let records = copy(), selected = records[0].id, active = 'all';
+const safe = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const icon = name => '<svg class="icon" aria-hidden="true"><use href="#'+name+'"/></svg>';
+const ago = n => Number(n)===0 ? 'Today' : Number(n)===1 ? 'Yesterday' : n+' days ago';
+function targetText(n){
+ if (n==='') return 'Missing';
+ const amount=Math.abs(Number(n)), units=amount===1?' day':' days';
+ return n<0 ? amount+units+' past' : Number(n)===0?'Today':'In '+amount+units;
+}
+const elapsed = r => r.target!=='' ? -Number(r.target) : null;
+const isRepair = r => r.loss==='No';
+const late = r => isRepair(r) && elapsed(r)>0;
+const waiting = r => isRepair(r) && r.parts==='All in' && r.stage==='Waiting to start';
+const missing = r => isRepair(r) && (!r.target || !r.parts || !r.stage);
+const segments = [
+ ['all','All orders','Full morning list','list',()=>true],
+ ['waiting','Waiting with parts','All parts in · work pending','parts',waiting],
+ ['late','Past target','Check the completion plan','time',late],
+ ['missing','Needs update','Stage, parts or target missing','warn',missing],
+ ['loss','Total loss review','Pending or confirmed','folder',r=>!isRepair(r)]
+];
+const selectedRows = key => records.filter(segments.find(s=>s[0]===key)[4]);
+function shown(){
+ const q=el('query').value.trim().toLowerCase();
+ return selectedRows(active).filter(r=>!q || Object.values(r).join(' ').toLowerCase().includes(q));
+}
+function renderFilters(){
+ el('filters').innerHTML=segments.map(([key,title,caption,svg])=>
+  '<button type="button" class="tile" data-filter="'+key+'" aria-pressed="'+(active===key)+'"><span class="labelRow">'+title+icon(svg)+'</span><strong>'+selectedRows(key).length+'</strong><span class="caption">'+caption+'</span></button>'
+ ).join('');
+}
+function stageMarkup(r){
+ if(!isRepair(r))return '<span class="pill loss">'+(r.loss==='Yes'?'Total loss':'Loss pending')+'</span>';
+ const style = !r.stage?'check':waiting(r)?'good':r.stage==='Waiting for parts'?'check':['Paint','Assembly','Body'].includes(r.stage)?'active':'';
+ return '<span class="pill '+style+'">'+safe(r.stage||'Check stage')+'</span>';
+}
+function targetMarkup(r){
+ if(!isRepair(r))return '—';
+ if(!r.target)return '<span class="unknown">Missing</span>';
+ return '<span class="'+(late(r)?'late':'')+'">'+targetText(r.target)+'</span>';
+}
+function orderMarkup(r){
+ const partClass=(!r.parts && isRepair(r))?'unknown':r.parts==='All in'?'ok':'';
+ return '<button class="grid row" data-id="'+r.id+'" aria-pressed="'+(selected===r.id)+'">'+
+  '<span class="car">'+safe(r.vehicle)+'<span class="sub">'+r.id+(r.edited?' · Updated':'')+'</span></span>'+
+  '<span class="parts '+partClass+'">'+safe(r.parts||(isRepair(r)?'Missing':'—'))+'</span>'+
+  '<span class="stage">'+stageMarkup(r)+'</span><span class="target">'+targetMarkup(r)+'</span><span class="arrow">'+icon('next')+'</span></button>';
+}
+function facts(pairs){
+ return '<dl>'+pairs.map(([label,value])=>'<div><dt>'+label+'</dt><dd>'+safe(value||'No entry')+'</dd></div>').join('')+'</dl>';
+}
+function showDetails(r){
+ el('detail').hidden=!r;
+ if(!r){el('detail').innerHTML='';return;}
+ const fields=isRepair(r)?[['Parts',r.parts||'Check parts'],['Repair stage',r.stage||'Check stage'],['Tire / wheel / alignment',r.service],['Total loss',r.loss]]:[['Total loss',r.loss],['Repair stage','Separate review']];
+ el('detail').innerHTML='<div class="flex spread"><span class="label">'+r.id+'</span>'+stageMarkup(r)+'</div>'+
+  '<h2>'+safe(r.vehicle)+'</h2><div class="small muted">'+(isRepair(r)?'Completion target · '+(r.target?targetText(r.target).toLowerCase():'to confirm'):'Total loss review')+'</div>'+
+  '<div class="follow"><div class="label">Today’s follow-up</div><p>'+safe(r.note)+'</p><div class="small">'+safe(r.owner)+' &nbsp;·&nbsp; By '+safe(r.by)+'</div></div>'+
+  '<p class="prior"><strong>'+(r.prior?'Yesterday’s note':'New today')+'</strong> &nbsp;'+safe(r.prior||'No prior note to carry forward.')+'</p>'+
+  '<div class="section"><div class="label">CCC ONE record</div>'+facts([['Intake',ago(r.received)],['Completion target',r.target?targetText(r.target):isRepair(r)?'Missing':'No entry'],['Insurance',r.insurer],['Rental company',r.rental]])+'</div>'+
+  '<div class="section"><div class="label">Shop floor update'+(r.edited?' · Edited':'')+'</div>'+facts(fields)+'</div>'+
+  '<button type="button" class="btn primary edit" id="edit">'+icon('pencil')+'Update shop details</button>'+
+  '<button class="btn back edit" id="backList">Back to orders</button>';
+}
+function render(scroll=false){
+ renderFilters();
+ const list=shown();
+ if(!list.some(r=>r.id===selected))selected=list.length?list[0].id:'';
+ el('count').textContent=list.length+' of '+records.length;
+ el('heading').textContent=active==='all'?'Repair orders':segments.find(s=>s[0]===active)[1];
+ el('rows').innerHTML=list.length?list.map(orderMarkup).join(''):'<div class="empty">No orders match this view.<br><button class="btn" id="clear">Show all orders</button></div>';
+ if(scroll)el('orders').scrollTop=0;
+ el('download').disabled=!list.length;
+ showDetails(list.find(r=>r.id===selected));
+}
+function setFilter(key){
+ active=key;selected='';el('query').value='';el('notice').hidden=true;render(true);
+}
+function say(msg){el('notice').textContent=msg;el('notice').hidden=false;}
+function pick(id){
+ selected=id;
+ el('rows').querySelectorAll('[data-id]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.id===id)));
+ showDetails(records.find(r=>r.id===id));
+ if(window.matchMedia('(max-width:930px)').matches){
+  el('detail').focus({preventScroll:true});
+  el('detail').scrollIntoView({block:'start'});
+ }
+}
+function as24(x){
+ const [t,p]=x.split(' '),[h,m]=t.split(':');
+ return String((Number(h)%12)+(p==='PM'?12:0)).padStart(2,'0')+':'+m;
+}
+function as12(x){
+ const [h,m]=x.split(':');
+ return (Number(h)%12||12)+':'+m+(Number(h)>=12?' PM':' AM');
+}
+function options(id,items,current){
+ el(id).innerHTML=items.map(x=>'<option value="'+safe(x)+'">'+safe(x||'Unconfirmed')+'</option>').join('');
+ el(id).value=current;
+}
+function edit(){
+ const r=records.find(r=>r.id===selected);
+ if(!r)return;
+ el('editTitle').textContent=r.id+' · '+r.vehicle;
+ el('stageLabel').hidden=el('partsLabel').hidden=!isRepair(r);
+ options('newStage',['','Estimate','Waiting for parts','Waiting to start','Body','Paint','Assembly','Final check'],r.stage);
+ options('newParts',['','Not ordered','Ordered','All in'],r.parts);
+ options('newOwner',[...new Set(initial.map(t=>t.owner))].sort(),r.owner);
+ el('newNote').value=r.note;el('newNote').setCustomValidity('');
+ el('newBy').value=as24(r.by);el('editor').showModal();
+}
+function save(e){
+ e.preventDefault();
+ const note=el('newNote').value.trim();
+ if(!note){el('newNote').setCustomValidity('Enter a next action.');el('newNote').reportValidity();return;}
+ const r=records.find(r=>r.id===selected);
+ if(isRepair(r)){r.stage=el('newStage').value;r.parts=el('newParts').value;}
+ r.note=note;r.by=as12(el('newBy').value);r.owner=el('newOwner').value;r.edited=true;
+ el('editor').close();render();
+ const msg=r.id+' updated in the demo.'+(r.id!==selected?' It no longer matches this view.':'')+' The total number of orders is unchanged.';
+ say(msg);el('notice').scrollIntoView({block:'nearest'});
+}
+const csvFields=['id','received','vehicle','insurer','rental','target','parts','service','loss','stage','note','owner','by','prior'];
+function asCsv(list){
+ const quote=v=>{
+  let s=String(v??'');
+  if(/^\s*[=+@-]/.test(s) && !/^-\d+$/.test(s))s="'"+s;
+  return '"'+s.replace(/"/g,'""')+'"';
+ };
+ return [csvFields.join(',').replace('received','days_since_intake').replace('target','days_to_target').replace('prior','prior_note'),...list.map(r=>csvFields.map(k=>quote(r[k])).join(','))].join('\r\n')+'\r\n';
+}
+function download(){
+ const link=document.createElement('a');
+ const file=new Blob(['\ufeff',asCsv(shown())],{type:'text/csv;charset=utf-8'});
+ link.href=URL.createObjectURL(file);link.download='daily-report-'+active+'.csv';
+ document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),1500);
+}
+el('filters').addEventListener('click',e=>{
+ const b=e.target.closest('[data-filter]');if(!b)return;
+ const key=b.dataset.filter;setFilter(key);
+ el('filters').querySelector('[data-filter="'+key+'"]').focus({preventScroll:true});
+});
+el('rows').addEventListener('click',e=>{
+ const b=e.target.closest('[data-id]');if(b)pick(b.dataset.id);else if(e.target.id==='clear')setFilter('all');
+});
+el('detail').addEventListener('click',e=>{
+ if(e.target.closest('#edit'))edit();
+ if(e.target.closest('#backList')){el('top').scrollIntoView({block:'start'});el('query').focus({preventScroll:true});}
+});
+el('query').addEventListener('input',()=>{el('notice').hidden=true;render(true);});
+el('openGuide').addEventListener('click',()=>el('guide').showModal());
+el('tryDemo').addEventListener('click',()=>{el('guide').close();setFilter('waiting');el('filters').scrollIntoView({block:'start'});});
+el('closeGuide').addEventListener('click',()=>el('guide').close());
+el('editForm').addEventListener('submit',save);
+el('newNote').addEventListener('input',()=>el('newNote').setCustomValidity(''));
+el('cancel').addEventListener('click',()=>el('editor').close());
+el('download').addEventListener('click',download);
+el('reset').addEventListener('click',()=>{records=copy();setFilter('all');say('The original fictional report has been restored.');window.scrollTo(0,0);});
+render();
+
+</script>
+</body>
+</html>

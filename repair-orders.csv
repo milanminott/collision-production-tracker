@@ -1,0 +1,17 @@
+id,days_since_intake,vehicle,insurer,rental,days_to_target,parts,service,loss,stage,note,owner,by
+RO-101,13,2021 Mazda CX-5,Cedar Mutual,Relay,-2,All in,Alignment open,No,Waiting to start,Confirm a bay and technician. Review the missed target.,Production lead,8:15 AM
+RO-102,10,2023 Ford Escape,Bay Harbor,Orbit,-1,Ordered,None,No,Waiting for parts,Call supplier for bracket ETA. Revise timing if needed.,Parts lead,8:30 AM
+RO-103,9,2022 Subaru Legacy,Summit Mutual,Relay,0,All in,Alignment done,No,Assembly,Check lamp fit and confirm afternoon pickup.,Assembly lead,10:00 AM
+RO-104,8,2020 Honda Fit,Cedar Mutual,,0,All in,None,No,Waiting to start,Confirm vehicle access before assigning a bay.,Coordinator,8:30 AM
+RO-105,8,2024 Toyota Corolla,Bay Harbor,Orbit,4,All in,Tire open,No,Paint,Verify tire appointment before reassembly.,Parts lead,10:30 AM
+RO-106,7,2021 Volvo XC40,Summit Mutual,Relay,5,All in,None,No,Waiting to start,Assign a technician for the next open bay.,Production lead,9:00 AM
+RO-107,7,2019 Buick Encore,Cedar Mutual,Orbit,5,All in,Wheel done,No,Body,Check panel fit before releasing to paint.,Body lead,11:00 AM
+RO-108,6,2022 Audi A4,Bay Harbor,Relay,6,Ordered,None,No,Body,Verify grille delivery before scheduling paint.,Parts lead,9:30 AM
+RO-109,6,2023 Kia Soul,Summit Mutual,,6,Ordered,Alignment open,No,Waiting to start,Confirm bumper arrival and alignment slot.,Parts lead,10:00 AM
+RO-110,3,2024 Lexus ES,Cedar Mutual,Orbit,7,All in,None,No,,Check current stage with the floor lead.,Coordinator,8:45 AM
+RO-111,3,2022 Hyundai Venue,Bay Harbor,Relay,11,Not ordered,None,No,Estimate,Review the parts list before placing the order.,Estimator,11:30 AM
+RO-112,2,2021 Nissan Sentra,Summit Mutual,,11,,Wheel open,No,Waiting to start,Match the delivery slip to parts on the shelf.,Parts lead,9:00 AM
+RO-113,1,2025 Chevrolet Trax,Cedar Mutual,Relay,,Ordered,None,No,Waiting for parts,Get a parts ETA and set a completion target.,Estimator,10:00 AM
+RO-114,0,2023 Lincoln Corsair,Bay Harbor,Orbit,12,,,No,,Verify intake stage and parts list with estimator.,Coordinator,9:15 AM
+RO-115,9,2018 Dodge Journey,Summit Mutual,Orbit,,,,Pending,,Request the insurer’s total loss decision.,Estimator,11:00 AM
+RO-116,14,2017 Toyota Yaris,Cedar Mutual,,,,,Yes,,Verify release paperwork before scheduling pickup.,Coordinator,1:00 PM
