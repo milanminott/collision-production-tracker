@@ -1,4 +1,4 @@
-# Daily production reporting with Claude in Chrome
+# Collision repair production tracker
 
 **Milan Minott** · [LinkedIn](https://www.linkedin.com/in/milanminott) · [GitHub](https://github.com/milanminott)
 
@@ -8,7 +8,7 @@ I’ve worked as an independent AI automation consultant since October 2026. For
 
 I used **Claude in Chrome** to navigate **CCC ONE**, open individual repair orders and collect the vehicle details, insurer, rental company and estimated completion date. I added updates from the shop floor by hand. One daily report brought **56 repair orders** together in a single color-coded view.
 
-[Read the sample daily report](./production-report.pdf) · [Try the interactive demo](#try-the-interactive-demo) · [View the sample records](./repair-orders.csv)
+[**Try the production tracker**](https://milanminott.github.io/collision-production-tracker/) · [Read the sample daily report](./production-report.pdf) · [Try the interactive demo](#try-the-interactive-demo) · [View the sample records](./repair-orders.csv)
 
 [![First six of 16 fictional repair orders. Three vehicles have all parts in and are waiting to start. The earliest of those is two days past its target.](./report-preview.png)](./production-report.pdf)
 
@@ -49,4 +49,6 @@ The first three filters can overlap and exclude total loss reviews. In the CSV, 
 
 </details>
 
-**Project scope.** I designed the daily reporting workflow and used Claude in Chrome to gather repair order information. The interactive example, previous-day notes, assigned roles and follow-up times are portfolio illustrations created with ChatGPT. All 16 sample records are fictional. The demo has no connection to the shop’s systems and makes no changes to CCC ONE.
+## How AI was used
+
+I designed the daily report and used Claude in Chrome to gather repair order details from CCC ONE. I added shop floor updates by hand. ChatGPT helped build the interactive demo and create its 16 fictional records, including the prior notes, staff assignments and follow-up times. The demo runs independently of CCC ONE and cannot change shop records.
