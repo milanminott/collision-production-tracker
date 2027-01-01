@@ -4,9 +4,9 @@
 
 A car can have every part on the shelf and still be waiting for a technician. **Which cars are waiting, and what’s holding them up?**
 
-I’ve worked as an independent AI automation consultant since October 2026. For a collision repair shop, I put together a daily report so the team could answer that question before assigning the next open bay.
+In October 2026, I began working with a collision repair shop as an independent AI automation consultant. I designed a daily report so five people could track about 60 vehicles by repair stage, insurer, target completion date and parts status. One day’s report brought **56 repair orders** together in a single color-coded view.
 
-I used **Claude in Chrome** to navigate **CCC ONE**, open individual repair orders and collect the vehicle details, insurer, rental company and estimated completion date. I added updates from the shop floor by hand. One daily report brought **56 repair orders** together in a single color-coded view.
+Each day, the front office checks on the vehicles and notes what changed in the tracking document. Claude applies those notes to the report. The shop estimates that this saves **30–45 minutes a day** compared with updating the report by hand.
 
 [**Try the production tracker**](https://milanminott.github.io/collision-production-tracker/) · [Read the sample daily report](./production-report.pdf) · [Try the interactive demo](#try-the-interactive-demo) · [View the sample records](./repair-orders.csv)
 
@@ -51,4 +51,6 @@ The first three filters can overlap and exclude total loss reviews. In the CSV, 
 
 ## How AI was used
 
-I designed the daily report and used Claude in Chrome to gather repair order details from CCC ONE. I added shop floor updates by hand. ChatGPT helped build the interactive demo and create its 16 fictional records, including the prior notes, staff assignments and follow-up times. The demo runs independently of CCC ONE and cannot change shop records.
+I used Claude in Chrome to gather details from individual repair orders in CCC ONE. Front office staff check what happened on the shop floor and record their findings. Claude uses their notes to update the production report.
+
+ChatGPT helped me build the interactive demo and create its 16 fictional repair orders. The demo runs in your browser, independently of Claude and CCC ONE. It cannot change shop records.
